@@ -34,16 +34,6 @@ CREATE TABLE `cohort` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Dumping data for table `cohort`
---
-
-
-/*!40000 ALTER TABLE `cohort` DISABLE KEYS */;
-LOCK TABLES `cohort` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `cohort` ENABLE KEYS */;
-
---
 -- Table structure for table `cohort_member`
 --
 
@@ -57,16 +47,6 @@ CREATE TABLE `cohort_member` (
   CONSTRAINT `member_patient` FOREIGN KEY (`patient_id`) REFERENCES `patient` (`patient_id`) ON UPDATE CASCADE,
   CONSTRAINT `parent_cohort` FOREIGN KEY (`cohort_id`) REFERENCES `cohort` (`cohort_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `cohort_member`
---
-
-
-/*!40000 ALTER TABLE `cohort_member` DISABLE KEYS */;
-LOCK TABLES `cohort_member` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `cohort_member` ENABLE KEYS */;
 
 --
 -- Table structure for table `complex_obs`
@@ -84,15 +64,6 @@ CREATE TABLE `complex_obs` (
   CONSTRAINT `obs_pointing_to_complex_content` FOREIGN KEY (`obs_id`) REFERENCES `obs` (`obs_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `complex_obs`
---
-
-
-/*!40000 ALTER TABLE `complex_obs` DISABLE KEYS */;
-LOCK TABLES `complex_obs` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `complex_obs` ENABLE KEYS */;
 
 --
 -- Table structure for table `concept`
@@ -125,10 +96,6 @@ CREATE TABLE `concept` (
   CONSTRAINT `user_who_changed_concept` FOREIGN KEY (`changed_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept`
---
-
 
 /*!40000 ALTER TABLE `concept` DISABLE KEYS */;
 LOCK TABLES `concept` WRITE;
@@ -157,10 +124,6 @@ CREATE TABLE `concept_answer` (
   CONSTRAINT `answer_creator` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept_answer`
---
-
 
 /*!40000 ALTER TABLE `concept_answer` DISABLE KEYS */;
 LOCK TABLES `concept_answer` WRITE;
@@ -183,10 +146,6 @@ CREATE TABLE `concept_class` (
   KEY `concept_class_creator` (`creator`),
   CONSTRAINT `concept_class_creator` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `concept_class`
---
 
 
 /*!40000 ALTER TABLE `concept_class` DISABLE KEYS */;
@@ -212,10 +171,6 @@ CREATE TABLE `concept_datatype` (
   CONSTRAINT `concept_datatype_creator` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept_datatype`
---
-
 
 /*!40000 ALTER TABLE `concept_datatype` DISABLE KEYS */;
 LOCK TABLES `concept_datatype` WRITE;
@@ -238,15 +193,6 @@ CREATE TABLE `concept_derived` (
   CONSTRAINT `derived_attributes` FOREIGN KEY (`concept_id`) REFERENCES `concept` (`concept_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept_derived`
---
-
-
-/*!40000 ALTER TABLE `concept_derived` DISABLE KEYS */;
-LOCK TABLES `concept_derived` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `concept_derived` ENABLE KEYS */;
 
 --
 -- Table structure for table `concept_map`
@@ -267,15 +213,6 @@ CREATE TABLE `concept_map` (
   CONSTRAINT `map_source` FOREIGN KEY (`source`) REFERENCES `concept_source` (`concept_source_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept_map`
---
-
-
-/*!40000 ALTER TABLE `concept_map` DISABLE KEYS */;
-LOCK TABLES `concept_map` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `concept_map` ENABLE KEYS */;
 
 --
 -- Table structure for table `concept_name`
@@ -297,10 +234,6 @@ CREATE TABLE `concept_name` (
   CONSTRAINT `name_for_concept` FOREIGN KEY (`concept_id`) REFERENCES `concept` (`concept_id`),
   CONSTRAINT `user_who_created_name` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `concept_name`
---
 
 
 /*!40000 ALTER TABLE `concept_name` DISABLE KEYS */;
@@ -328,15 +261,6 @@ CREATE TABLE `concept_numeric` (
   CONSTRAINT `numeric_attributes` FOREIGN KEY (`concept_id`) REFERENCES `concept` (`concept_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept_numeric`
---
-
-
-/*!40000 ALTER TABLE `concept_numeric` DISABLE KEYS */;
-LOCK TABLES `concept_numeric` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `concept_numeric` ENABLE KEYS */;
 
 --
 -- Table structure for table `concept_proposal`
@@ -372,15 +296,6 @@ CREATE TABLE `concept_proposal` (
   CONSTRAINT `user_who_created_proposal` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept_proposal`
---
-
-
-/*!40000 ALTER TABLE `concept_proposal` DISABLE KEYS */;
-LOCK TABLES `concept_proposal` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `concept_proposal` ENABLE KEYS */;
 
 --
 -- Table structure for table `concept_set`
@@ -401,15 +316,6 @@ CREATE TABLE `concept_set` (
   CONSTRAINT `user_who_created` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept_set`
---
-
-
-/*!40000 ALTER TABLE `concept_set` DISABLE KEYS */;
-LOCK TABLES `concept_set` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `concept_set` ENABLE KEYS */;
 
 --
 -- Table structure for table `concept_set_derived`
@@ -423,15 +329,6 @@ CREATE TABLE `concept_set_derived` (
   PRIMARY KEY  (`concept_id`,`concept_set`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept_set_derived`
---
-
-
-/*!40000 ALTER TABLE `concept_set_derived` DISABLE KEYS */;
-LOCK TABLES `concept_set_derived` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `concept_set_derived` ENABLE KEYS */;
 
 --
 -- Table structure for table `concept_source`
@@ -456,15 +353,6 @@ CREATE TABLE `concept_source` (
   CONSTRAINT `user_who_voided_concept_source` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept_source`
---
-
-
-/*!40000 ALTER TABLE `concept_source` DISABLE KEYS */;
-LOCK TABLES `concept_source` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `concept_source` ENABLE KEYS */;
 
 --
 -- Table structure for table `concept_state_conversion`
@@ -486,15 +374,6 @@ CREATE TABLE `concept_state_conversion` (
   CONSTRAINT `conversion_to_state` FOREIGN KEY (`program_workflow_state_id`) REFERENCES `program_workflow_state` (`program_workflow_state_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept_state_conversion`
---
-
-
-/*!40000 ALTER TABLE `concept_state_conversion` DISABLE KEYS */;
-LOCK TABLES `concept_state_conversion` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `concept_state_conversion` ENABLE KEYS */;
 
 --
 -- Table structure for table `concept_synonym`
@@ -514,15 +393,6 @@ CREATE TABLE `concept_synonym` (
   CONSTRAINT `synonym_for` FOREIGN KEY (`concept_id`) REFERENCES `concept` (`concept_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `concept_synonym`
---
-
-
-/*!40000 ALTER TABLE `concept_synonym` DISABLE KEYS */;
-LOCK TABLES `concept_synonym` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `concept_synonym` ENABLE KEYS */;
 
 --
 -- Table structure for table `concept_word`
@@ -538,10 +408,6 @@ CREATE TABLE `concept_word` (
   KEY `word_in_concept_name` (`word`),
   CONSTRAINT `word_for` FOREIGN KEY (`concept_id`) REFERENCES `concept` (`concept_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `concept_word`
---
 
 
 /*!40000 ALTER TABLE `concept_word` DISABLE KEYS */;
@@ -585,15 +451,6 @@ CREATE TABLE `drug` (
   CONSTRAINT `user_who_voided_drug` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `drug`
---
-
-
-/*!40000 ALTER TABLE `drug` DISABLE KEYS */;
-LOCK TABLES `drug` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `drug` ENABLE KEYS */;
 
 --
 -- Table structure for table `drug_ingredient`
@@ -609,15 +466,6 @@ CREATE TABLE `drug_ingredient` (
   CONSTRAINT `ingredient` FOREIGN KEY (`ingredient_id`) REFERENCES `concept` (`concept_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `drug_ingredient`
---
-
-
-/*!40000 ALTER TABLE `drug_ingredient` DISABLE KEYS */;
-LOCK TABLES `drug_ingredient` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `drug_ingredient` ENABLE KEYS */;
 
 --
 -- Table structure for table `drug_order`
@@ -640,15 +488,6 @@ CREATE TABLE `drug_order` (
   CONSTRAINT `inventory_item` FOREIGN KEY (`drug_inventory_id`) REFERENCES `drug` (`drug_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `drug_order`
---
-
-
-/*!40000 ALTER TABLE `drug_order` DISABLE KEYS */;
-LOCK TABLES `drug_order` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `drug_order` ENABLE KEYS */;
 
 --
 -- Table structure for table `encounter`
@@ -686,15 +525,6 @@ CREATE TABLE `encounter` (
   CONSTRAINT `user_who_voided_encounter` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `encounter`
---
-
-
-/*!40000 ALTER TABLE `encounter` DISABLE KEYS */;
-LOCK TABLES `encounter` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `encounter` ENABLE KEYS */;
 
 --
 -- Table structure for table `encounter_type`
@@ -711,10 +541,6 @@ CREATE TABLE `encounter_type` (
   KEY `user_who_created_type` (`creator`),
   CONSTRAINT `user_who_created_type` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `encounter_type`
---
 
 
 /*!40000 ALTER TABLE `encounter_type` DISABLE KEYS */;
@@ -753,15 +579,6 @@ CREATE TABLE `field` (
   CONSTRAINT `user_who_created_field` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `field`
---
-
-
-/*!40000 ALTER TABLE `field` DISABLE KEYS */;
-LOCK TABLES `field` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `field` ENABLE KEYS */;
 
 --
 -- Table structure for table `field_answer`
@@ -782,15 +599,6 @@ CREATE TABLE `field_answer` (
   CONSTRAINT `user_who_created_field_answer` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `field_answer`
---
-
-
-/*!40000 ALTER TABLE `field_answer` DISABLE KEYS */;
-LOCK TABLES `field_answer` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `field_answer` ENABLE KEYS */;
 
 --
 -- Table structure for table `field_type`
@@ -808,10 +616,6 @@ CREATE TABLE `field_type` (
   KEY `user_who_created_field_type` (`creator`),
   CONSTRAINT `user_who_created_field_type` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `field_type`
---
 
 
 /*!40000 ALTER TABLE `field_type` DISABLE KEYS */;
@@ -854,15 +658,6 @@ CREATE TABLE `form` (
   CONSTRAINT `user_who_retired_form` FOREIGN KEY (`retired_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `form`
---
-
-
-/*!40000 ALTER TABLE `form` DISABLE KEYS */;
-LOCK TABLES `form` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `form` ENABLE KEYS */;
 
 --
 -- Table structure for table `form_field`
@@ -898,15 +693,6 @@ CREATE TABLE `form_field` (
   CONSTRAINT `user_who_last_changed_form_field` FOREIGN KEY (`changed_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `form_field`
---
-
-
-/*!40000 ALTER TABLE `form_field` DISABLE KEYS */;
-LOCK TABLES `form_field` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `form_field` ENABLE KEYS */;
 
 --
 -- Table structure for table `formentry_archive`
@@ -923,15 +709,6 @@ CREATE TABLE `formentry_archive` (
   CONSTRAINT `User who created formentry_archive` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `formentry_archive`
---
-
-
-/*!40000 ALTER TABLE `formentry_archive` DISABLE KEYS */;
-LOCK TABLES `formentry_archive` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `formentry_archive` ENABLE KEYS */;
 
 --
 -- Table structure for table `formentry_error`
@@ -950,15 +727,6 @@ CREATE TABLE `formentry_error` (
   CONSTRAINT `User who created formentry_error` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `formentry_error`
---
-
-
-/*!40000 ALTER TABLE `formentry_error` DISABLE KEYS */;
-LOCK TABLES `formentry_error` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `formentry_error` ENABLE KEYS */;
 
 --
 -- Table structure for table `formentry_queue`
@@ -973,15 +741,6 @@ CREATE TABLE `formentry_queue` (
   PRIMARY KEY  (`formentry_queue_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `formentry_queue`
---
-
-
-/*!40000 ALTER TABLE `formentry_queue` DISABLE KEYS */;
-LOCK TABLES `formentry_queue` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `formentry_queue` ENABLE KEYS */;
 
 --
 -- Table structure for table `global_property`
@@ -995,14 +754,10 @@ CREATE TABLE `global_property` (
   PRIMARY KEY  (`property`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `global_property`
---
-
 
 /*!40000 ALTER TABLE `global_property` DISABLE KEYS */;
 LOCK TABLES `global_property` WRITE;
-INSERT INTO `global_property` VALUES ('concept.causeOfDeath','1',NULL),('concept.reasonOrderStopped','4',NULL),('database_version','1.1.0',NULL),('patient.displayAttributeTypes','Birthplace',NULL);
+INSERT INTO `global_property` VALUES ('concept.causeOfDeath','1',NULL),('concept.reasonOrderStopped','4',NULL),('database_version','1.2.0',NULL),('patient.displayAttributeTypes','Birthplace',NULL);
 UNLOCK TABLES;
 /*!40000 ALTER TABLE `global_property` ENABLE KEYS */;
 
@@ -1020,15 +775,6 @@ CREATE TABLE `hl7_in_archive` (
   PRIMARY KEY  (`hl7_in_archive_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `hl7_in_archive`
---
-
-
-/*!40000 ALTER TABLE `hl7_in_archive` DISABLE KEYS */;
-LOCK TABLES `hl7_in_archive` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `hl7_in_archive` ENABLE KEYS */;
 
 --
 -- Table structure for table `hl7_in_error`
@@ -1046,15 +792,6 @@ CREATE TABLE `hl7_in_error` (
   PRIMARY KEY  (`hl7_in_error_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `hl7_in_error`
---
-
-
-/*!40000 ALTER TABLE `hl7_in_error` DISABLE KEYS */;
-LOCK TABLES `hl7_in_error` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `hl7_in_error` ENABLE KEYS */;
 
 --
 -- Table structure for table `hl7_in_queue`
@@ -1075,15 +812,6 @@ CREATE TABLE `hl7_in_queue` (
   CONSTRAINT `hl7_source` FOREIGN KEY (`hl7_source`) REFERENCES `hl7_source` (`hl7_source_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `hl7_in_queue`
---
-
-
-/*!40000 ALTER TABLE `hl7_in_queue` DISABLE KEYS */;
-LOCK TABLES `hl7_in_queue` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `hl7_in_queue` ENABLE KEYS */;
 
 --
 -- Table structure for table `hl7_source`
@@ -1100,10 +828,6 @@ CREATE TABLE `hl7_source` (
   KEY `creator` (`creator`),
   CONSTRAINT `creator` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `hl7_source`
---
 
 
 /*!40000 ALTER TABLE `hl7_source` DISABLE KEYS */;
@@ -1133,15 +857,14 @@ CREATE TABLE `location` (
   `date_created` datetime NOT NULL default '0000-00-00 00:00:00',
   `county_district` varchar(50) default NULL,
   `neighborhood_cell` varchar(50) default NULL,
+  `region` varchar(50) default NULL,
+  `subregion` varchar(50) default NULL,
+  `township_division` varchar(50) default NULL,
   PRIMARY KEY  (`location_id`),
   KEY `user_who_created_location` (`creator`),
   KEY `name_of_location` (`name`),
   CONSTRAINT `user_who_created_location` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `location`
---
 
 
 /*!40000 ALTER TABLE `location` DISABLE KEYS */;
@@ -1163,15 +886,6 @@ CREATE TABLE `mime_type` (
   KEY `mime_type_id` (`mime_type_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `mime_type`
---
-
-
-/*!40000 ALTER TABLE `mime_type` DISABLE KEYS */;
-LOCK TABLES `mime_type` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `mime_type` ENABLE KEYS */;
 
 --
 -- Table structure for table `note`
@@ -1206,15 +920,6 @@ CREATE TABLE `note` (
   CONSTRAINT `user_who_created_note` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `note`
---
-
-
-/*!40000 ALTER TABLE `note` DISABLE KEYS */;
-LOCK TABLES `note` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `note` ENABLE KEYS */;
 
 --
 -- Table structure for table `notification_alert`
@@ -1241,15 +946,6 @@ CREATE TABLE `notification_alert` (
   CONSTRAINT `user_who_changed_alert` FOREIGN KEY (`changed_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `notification_alert`
---
-
-
-/*!40000 ALTER TABLE `notification_alert` DISABLE KEYS */;
-LOCK TABLES `notification_alert` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `notification_alert` ENABLE KEYS */;
 
 --
 -- Table structure for table `notification_alert_recipient`
@@ -1268,15 +964,6 @@ CREATE TABLE `notification_alert_recipient` (
   CONSTRAINT `alert_read_by_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `notification_alert_recipient`
---
-
-
-/*!40000 ALTER TABLE `notification_alert_recipient` DISABLE KEYS */;
-LOCK TABLES `notification_alert_recipient` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `notification_alert_recipient` ENABLE KEYS */;
 
 --
 -- Table structure for table `notification_template`
@@ -1294,15 +981,6 @@ CREATE TABLE `notification_template` (
   PRIMARY KEY  (`template_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `notification_template`
---
-
-
-/*!40000 ALTER TABLE `notification_template` DISABLE KEYS */;
-LOCK TABLES `notification_template` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `notification_template` ENABLE KEYS */;
 
 --
 -- Table structure for table `obs`
@@ -1357,15 +1035,6 @@ CREATE TABLE `obs` (
   CONSTRAINT `user_who_voided_obs` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `obs`
---
-
-
-/*!40000 ALTER TABLE `obs` DISABLE KEYS */;
-LOCK TABLES `obs` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `obs` ENABLE KEYS */;
 
 --
 -- Table structure for table `order_type`
@@ -1383,15 +1052,6 @@ CREATE TABLE `order_type` (
   CONSTRAINT `type_created_by` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `order_type`
---
-
-
-/*!40000 ALTER TABLE `order_type` DISABLE KEYS */;
-LOCK TABLES `order_type` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `order_type` ENABLE KEYS */;
 
 --
 -- Table structure for table `orders`
@@ -1437,15 +1097,6 @@ CREATE TABLE `orders` (
   CONSTRAINT `user_who_voided_order` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `orders`
---
-
-
-/*!40000 ALTER TABLE `orders` DISABLE KEYS */;
-LOCK TABLES `orders` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `orders` ENABLE KEYS */;
 
 --
 -- Table structure for table `patient`
@@ -1475,15 +1126,6 @@ CREATE TABLE `patient` (
   CONSTRAINT `user_who_voided_patient` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `patient`
---
-
-
-/*!40000 ALTER TABLE `patient` DISABLE KEYS */;
-LOCK TABLES `patient` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `patient` ENABLE KEYS */;
 
 --
 -- Table structure for table `patient_identifier`
@@ -1515,15 +1157,6 @@ CREATE TABLE `patient_identifier` (
   CONSTRAINT `patient_identifier_ibfk_2` FOREIGN KEY (`location_id`) REFERENCES `location` (`location_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `patient_identifier`
---
-
-
-/*!40000 ALTER TABLE `patient_identifier` DISABLE KEYS */;
-LOCK TABLES `patient_identifier` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `patient_identifier` ENABLE KEYS */;
 
 --
 -- Table structure for table `patient_identifier_type`
@@ -1544,10 +1177,6 @@ CREATE TABLE `patient_identifier_type` (
   KEY `type_creator` (`creator`),
   CONSTRAINT `type_creator` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `patient_identifier_type`
---
 
 
 /*!40000 ALTER TABLE `patient_identifier_type` DISABLE KEYS */;
@@ -1588,15 +1217,6 @@ CREATE TABLE `patient_program` (
   CONSTRAINT `user_who_voided_patient_program` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `patient_program`
---
-
-
-/*!40000 ALTER TABLE `patient_program` DISABLE KEYS */;
-LOCK TABLES `patient_program` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `patient_program` ENABLE KEYS */;
 
 --
 -- Table structure for table `patient_state`
@@ -1630,15 +1250,6 @@ CREATE TABLE `patient_state` (
   CONSTRAINT `patient_state_voider` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `patient_state`
---
-
-
-/*!40000 ALTER TABLE `patient_state` DISABLE KEYS */;
-LOCK TABLES `patient_state` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `patient_state` ENABLE KEYS */;
 
 --
 -- Table structure for table `person`
@@ -1674,10 +1285,6 @@ CREATE TABLE `person` (
   CONSTRAINT `user_who_voided_person` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `person`
---
-
 
 /*!40000 ALTER TABLE `person` DISABLE KEYS */;
 LOCK TABLES `person` WRITE;
@@ -1710,6 +1317,9 @@ CREATE TABLE `person_address` (
   `void_reason` varchar(255) default NULL,
   `county_district` varchar(50) default NULL,
   `neighborhood_cell` varchar(50) default NULL,
+  `region` varchar(50) default NULL,
+  `subregion` varchar(50) default NULL,
+  `township_division` varchar(50) default NULL,
   PRIMARY KEY  (`person_address_id`),
   KEY `patient_address_creator` (`creator`),
   KEY `patient_addresses` (`person_id`),
@@ -1719,15 +1329,6 @@ CREATE TABLE `person_address` (
   CONSTRAINT `patient_address_void` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `person_address`
---
-
-
-/*!40000 ALTER TABLE `person_address` DISABLE KEYS */;
-LOCK TABLES `person_address` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `person_address` ENABLE KEYS */;
 
 --
 -- Table structure for table `person_attribute`
@@ -1760,15 +1361,6 @@ CREATE TABLE `person_attribute` (
   CONSTRAINT `identifies_person` FOREIGN KEY (`person_id`) REFERENCES `person` (`person_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `person_attribute`
---
-
-
-/*!40000 ALTER TABLE `person_attribute` DISABLE KEYS */;
-LOCK TABLES `person_attribute` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `person_attribute` ENABLE KEYS */;
 
 --
 -- Table structure for table `person_attribute_type`
@@ -1794,10 +1386,6 @@ CREATE TABLE `person_attribute_type` (
   CONSTRAINT `attribute_type_changer` FOREIGN KEY (`changed_by`) REFERENCES `users` (`user_id`),
   CONSTRAINT `attribute_type_creator` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `person_attribute_type`
---
 
 
 /*!40000 ALTER TABLE `person_attribute_type` DISABLE KEYS */;
@@ -1843,10 +1431,6 @@ CREATE TABLE `person_name` (
   CONSTRAINT `user_who_voided_name` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `person_name`
---
-
 
 /*!40000 ALTER TABLE `person_name` DISABLE KEYS */;
 LOCK TABLES `person_name` WRITE;
@@ -1865,15 +1449,6 @@ CREATE TABLE `privilege` (
   PRIMARY KEY  (`privilege`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `privilege`
---
-
-
-/*!40000 ALTER TABLE `privilege` DISABLE KEYS */;
-LOCK TABLES `privilege` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `privilege` ENABLE KEYS */;
 
 --
 -- Table structure for table `program`
@@ -1902,15 +1477,6 @@ CREATE TABLE `program` (
   CONSTRAINT `user_who_changed_program` FOREIGN KEY (`changed_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `program`
---
-
-
-/*!40000 ALTER TABLE `program` DISABLE KEYS */;
-LOCK TABLES `program` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `program` ENABLE KEYS */;
 
 --
 -- Table structure for table `program_workflow`
@@ -1938,15 +1504,6 @@ CREATE TABLE `program_workflow` (
   CONSTRAINT `workflow_voided_by` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `program_workflow`
---
-
-
-/*!40000 ALTER TABLE `program_workflow` DISABLE KEYS */;
-LOCK TABLES `program_workflow` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `program_workflow` ENABLE KEYS */;
 
 --
 -- Table structure for table `program_workflow_state`
@@ -1976,15 +1533,6 @@ CREATE TABLE `program_workflow_state` (
   CONSTRAINT `state_voided_by` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `program_workflow_state`
---
-
-
-/*!40000 ALTER TABLE `program_workflow_state` DISABLE KEYS */;
-LOCK TABLES `program_workflow_state` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `program_workflow_state` ENABLE KEYS */;
 
 --
 -- Table structure for table `relationship`
@@ -2015,15 +1563,6 @@ CREATE TABLE `relationship` (
   CONSTRAINT `relation_voider` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `relationship`
---
-
-
-/*!40000 ALTER TABLE `relationship` DISABLE KEYS */;
-LOCK TABLES `relationship` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `relationship` ENABLE KEYS */;
 
 --
 -- Table structure for table `relationship_type`
@@ -2043,10 +1582,6 @@ CREATE TABLE `relationship_type` (
   KEY `user_who_created_rel` (`creator`),
   CONSTRAINT `user_who_created_rel` FOREIGN KEY (`creator`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `relationship_type`
---
 
 
 /*!40000 ALTER TABLE `relationship_type` DISABLE KEYS */;
@@ -2081,15 +1616,6 @@ CREATE TABLE `report` (
   CONSTRAINT `user_who_voided_report` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `report`
---
-
-
-/*!40000 ALTER TABLE `report` DISABLE KEYS */;
-LOCK TABLES `report` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `report` ENABLE KEYS */;
 
 --
 -- Table structure for table `report_object`
@@ -2120,15 +1646,6 @@ CREATE TABLE `report_object` (
   CONSTRAINT `user_who_voided_report_object` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `report_object`
---
-
-
-/*!40000 ALTER TABLE `report_object` DISABLE KEYS */;
-LOCK TABLES `report_object` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `report_object` ENABLE KEYS */;
 
 --
 -- Table structure for table `role`
@@ -2140,10 +1657,6 @@ CREATE TABLE `role` (
   `description` varchar(255) NOT NULL default '',
   PRIMARY KEY  (`role`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `role`
---
 
 
 /*!40000 ALTER TABLE `role` DISABLE KEYS */;
@@ -2166,15 +1679,6 @@ CREATE TABLE `role_privilege` (
   CONSTRAINT `role_privilege` FOREIGN KEY (`role`) REFERENCES `role` (`role`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `role_privilege`
---
-
-
-/*!40000 ALTER TABLE `role_privilege` DISABLE KEYS */;
-LOCK TABLES `role_privilege` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `role_privilege` ENABLE KEYS */;
 
 --
 -- Table structure for table `role_role`
@@ -2190,15 +1694,6 @@ CREATE TABLE `role_role` (
   CONSTRAINT `parent_role` FOREIGN KEY (`parent_role`) REFERENCES `role` (`role`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `role_role`
---
-
-
-/*!40000 ALTER TABLE `role_role` DISABLE KEYS */;
-LOCK TABLES `role_role` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `role_role` ENABLE KEYS */;
 
 --
 -- Table structure for table `scheduler_task_config`
@@ -2226,10 +1721,6 @@ CREATE TABLE `scheduler_task_config` (
   CONSTRAINT `scheduler_changer` FOREIGN KEY (`changed_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `scheduler_task_config`
---
-
 
 /*!40000 ALTER TABLE `scheduler_task_config` DISABLE KEYS */;
 LOCK TABLES `scheduler_task_config` WRITE;
@@ -2252,15 +1743,6 @@ CREATE TABLE `scheduler_task_config_property` (
   CONSTRAINT `task_config_for_property` FOREIGN KEY (`task_config_id`) REFERENCES `scheduler_task_config` (`task_config_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `scheduler_task_config_property`
---
-
-
-/*!40000 ALTER TABLE `scheduler_task_config_property` DISABLE KEYS */;
-LOCK TABLES `scheduler_task_config_property` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `scheduler_task_config_property` ENABLE KEYS */;
 
 --
 -- Table structure for table `tribe`
@@ -2274,15 +1756,6 @@ CREATE TABLE `tribe` (
   PRIMARY KEY  (`tribe_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `tribe`
---
-
-
-/*!40000 ALTER TABLE `tribe` DISABLE KEYS */;
-LOCK TABLES `tribe` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `tribe` ENABLE KEYS */;
 
 --
 -- Table structure for table `user_property`
@@ -2297,15 +1770,6 @@ CREATE TABLE `user_property` (
   CONSTRAINT `user_property` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
---
--- Dumping data for table `user_property`
---
-
-
-/*!40000 ALTER TABLE `user_property` DISABLE KEYS */;
-LOCK TABLES `user_property` WRITE;
-UNLOCK TABLES;
-/*!40000 ALTER TABLE `user_property` ENABLE KEYS */;
 
 --
 -- Table structure for table `user_role`
@@ -2320,10 +1784,6 @@ CREATE TABLE `user_role` (
   CONSTRAINT `role_definitions` FOREIGN KEY (`role`) REFERENCES `role` (`role`),
   CONSTRAINT `user_role` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `user_role`
---
 
 
 /*!40000 ALTER TABLE `user_role` DISABLE KEYS */;
@@ -2362,10 +1822,6 @@ CREATE TABLE `users` (
   CONSTRAINT `user_who_changed_user` FOREIGN KEY (`changed_by`) REFERENCES `users` (`user_id`),
   CONSTRAINT `user_who_voided_user` FOREIGN KEY (`voided_by`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `users`
---
 
 
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
