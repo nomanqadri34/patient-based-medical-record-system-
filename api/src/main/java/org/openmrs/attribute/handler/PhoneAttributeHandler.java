@@ -27,7 +27,7 @@ public class PhoneAttributeHandler implements AttributeHandler<String> {
 	private Pattern regex;
 	
 	public PhoneAttributeHandler() {
-		regex = Pattern.compile("(\\+)?([-\\._\\(\\) ]?[\\d]{3,20}[-\\._\\(\\) ]?){2,10}");
+		regex = Pattern.compile("^(\\+)?([-\\._\\(\\) ]?[\\d]{3,20}[-\\._\\(\\) ]?){2,10}$");
 	}
 	
 	/**
