@@ -20,10 +20,6 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-/**
- * Could be configured with a String representation of the regular expression.
- * @since 1.9
- */
 @Component
 @Order(Ordered.LOWEST_PRECEDENCE)
 public class PhoneAttributeHandler implements AttributeHandler<String> {
