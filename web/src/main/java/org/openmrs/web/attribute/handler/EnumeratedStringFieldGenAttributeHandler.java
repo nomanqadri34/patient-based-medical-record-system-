@@ -22,6 +22,7 @@ public class EnumeratedStringFieldGenAttributeHandler extends EnumeratedStringHa
 	public Map<String, Object> getWidgetConfiguration() {
 		Map<String, Object> map = new HashMap<String, Object>();
 		map.put("list", values);
+		
 		return map;
 	}
 	
