@@ -35,6 +35,7 @@ public class LocationHandler extends AbstractFieldGenHandler implements FieldGen
 			checkEmptyVal((Location) null);
 			Location l = (Location) this.fieldGenTag.getVal(); // get the initial value
 			if (l != null) {
+				System.err.println("mmmm "+l.getName());
 				if (l.getLocationId() != null)
 					initialValue = l.getLocationId().toString();
 			} else if (fieldGenTag.getAllowUserDefault()) {
@@ -57,7 +58,9 @@ public class LocationHandler extends AbstractFieldGenHandler implements FieldGen
 				optionHeader = "";
 			
 			setParameter("initialValue", initialValue);
+			System.out.println("initv "+initialValue);
 			setParameter("optionHeader", optionHeader);
+			System.out.println("optiHe "+ optionHeader);
 		}
 	}
 }
