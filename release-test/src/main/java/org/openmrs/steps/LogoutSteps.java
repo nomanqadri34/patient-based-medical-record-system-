@@ -13,20 +13,17 @@
  */
 package org.openmrs.steps;
 
-import static org.hamcrest.Matchers.containsString;
-import static org.hamcrest.Matchers.equalTo;
-import static org.openqa.selenium.lift.Finders.button;
-import static org.openqa.selenium.lift.Finders.div;
-import static org.openqa.selenium.lift.Finders.textbox;
-import static org.openqa.selenium.lift.Finders.link;
-import static org.openqa.selenium.lift.Matchers.attribute;
-import static org.openqa.selenium.lift.Matchers.text;
-
 import org.jbehave.core.annotations.Given;
 import org.jbehave.core.annotations.Then;
 import org.jbehave.core.annotations.When;
 import org.openmrs.Steps;
 import org.openqa.selenium.WebDriver;
+
+import static org.hamcrest.Matchers.equalTo;
+import static org.openqa.selenium.lift.Finders.button;
+import static org.openqa.selenium.lift.Finders.link;
+import static org.openqa.selenium.lift.Matchers.attribute;
+import static org.openqa.selenium.lift.Matchers.text;
 
 public class LogoutSteps extends Steps {
 
@@ -46,6 +43,6 @@ public class LogoutSteps extends Steps {
 
 	@Then("I must navigate to login page")
 	public void verifyPage() {
-		assertPresenceOf(button().with(attribute("value", equalTo("Log In"))));
+		waitFor(button().with(attribute("value", equalTo("Log In"))));
 	}
 }
