@@ -15,19 +15,18 @@ package org.openmrs.annotation;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
-import java.lang.annotation.Inherited;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Placed on beans which should be loaded conditionally based on OpenMRS version or started modules.
- *
+ * Place it on classes annotated as Spring beans which should be created conditionally based on
+ * OpenMRS version and/or started modules.
+ * 
  * @since 1.10, 1.9.8, 1.8.5, 1.7.5
  */
 @Target( { ElementType.TYPE })
 @Retention(RetentionPolicy.RUNTIME)
-@Inherited
 @Documented
 public @interface OpenmrsProfile {
 	
