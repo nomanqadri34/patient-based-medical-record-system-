@@ -14,12 +14,17 @@
 package org.openmrs.web.controller.observation.handler;
 
 import java.util.Locale;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 import org.openmrs.api.context.Context;
 import org.openmrs.Obs;
 import org.openmrs.obs.ComplexData;
+import org.openmrs.obs.ComplexObsHandler;
 import org.openmrs.obs.handler.ImageHandler;
-import org.openmrs.web.WebConstants;
+
+import org.openmrs.web.controller.observation.handler.WebHandlerUtils;
 
 /**
  * Extends functionality of {@link ImageHandler} for web specific views.
@@ -27,6 +32,9 @@ import org.openmrs.web.WebConstants;
  * @since 1.5
  */
 public class WebImageHandler extends ImageHandler {
+	
+	/** Views supported by this handler */
+	private static final String[] supportedViews = { ComplexObsHandler.URI_VIEW, ComplexObsHandler.HTML_VIEW, };
 	
 	/**
 	 * Default Constructor
@@ -37,10 +45,10 @@ public class WebImageHandler extends ImageHandler {
 	
 	/**
 	 * Returns the ComplexData for an Obs depending on the view. Currently supported views are
-	 * listed in WebConstants.*_VIEW. <br>
-	 * Currently the only implemented views are
+	 * listed in ComplexObsHandler.*_VIEW. <br>
+	 * Currently the only implemented views are those implemented by ancestor plus the following:
 	 * <ul>
-	 * <li>{@link WebConstants#HYPERLINK_VIEW}: a lightweight alternative to returning the
+	 * <li>{@link WebConstants#URI_VIEW}: a lightweight alternative to returning the
 	 * ComplexData from the parent class since this does not require access to the service layer.
 	 * Gives a link to the ComplexServlet for this obs
 	 * <li>{@link WebConstants#HTML_VIEW}: An html tag that will display this complex data. For this
@@ -51,35 +59,35 @@ public class WebImageHandler extends ImageHandler {
 	 */
 	@Override
 	public Obs getObs(Obs obs, String view) {
-		
-		if (WebConstants.HYPERLINK_VIEW.equals(view)) {
+		if (ComplexObsHandler.URI_VIEW.equals(view)) {
 			Locale locale = Context.getLocale();
-			ComplexData cd = new ComplexData(obs.getValueAsString(locale), getHyperlink(obs));
+			ComplexData cd = new ComplexData(obs.getValueAsString(locale), WebHandlerUtils.getHyperlink(obs,
+			    ComplexObsHandler.RAW_VIEW));
 			obs.setComplexData(cd);
 			return obs;
-		} else if (WebConstants.HTML_VIEW.equals(view)) {
-			String imgtag = "<img src='" + getHyperlink(obs) + "'/>";
+		}
+		
+		if (ComplexObsHandler.HTML_VIEW.equals(view)) {
+			String imgtag = "<img src='" + WebHandlerUtils.getHyperlink(obs, ComplexObsHandler.RAW_VIEW) + "'/>";
 			Locale locale = Context.getLocale();
 			ComplexData cd = new ComplexData(obs.getValueAsString(locale), imgtag);
 			obs.setComplexData(cd);
 			return obs;
-		} else {
-			// fall through to default parent ImageHandler action
 		}
 		
 		return super.getObs(obs, view);
 	}
 	
 	/**
-	 * Return the link to the complex obs servlet that will write out the contents of the complex
-	 * obs to the response
-	 * 
-	 * @param obs
-	 * @return String url that will render the image file object (in this case, this rendering is
-	 *         done by the ComplexObsServlet)
+	 * @see org.openmrs.obs.ComplexObsHandler#getSupportedViews()
 	 */
-	private String getHyperlink(Obs obs) {
-		return "/" + WebConstants.WEBAPP_NAME + "/complexObsServlet?obsId=" + obs.getObsId();
+	@Override
+	public String[] getSupportedViews() {
+		List view_list = new ArrayList(Arrays.asList(supportedViews));
+		view_list.addAll(Arrays.asList(super.getSupportedViews()));
+		String[] views = new String[view_list.size()];
+		view_list.toArray(views);
+		return views;
 	}
 	
 }
