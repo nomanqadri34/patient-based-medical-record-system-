@@ -7,9 +7,23 @@
  * Copyright (C) OpenMRS Inc. OpenMRS is a registered trademark and the OpenMRS
  * graphic logo is a trademark of OpenMRS Inc.
  */
-package org.openmrs.module.testmodule.api;
+package org.openmrs.scheduler;
 
-public interface TestModuleAOPService {
+import java.util.concurrent.atomic.AtomicInteger;
 
-	String aopHello();
+import org.springframework.stereotype.Component;
+
+@Component
+public class TestComponentTask {
+
+	private final AtomicInteger executions = new AtomicInteger(0);
+
+	@ScheduledWithLock(name = "testComponentTask", fixedDelay = 100)
+	public void someScheduledTask() {
+		executions.incrementAndGet();
+	}
+
+	public int getExecutions() {
+		return executions.get();
+	}
 }
