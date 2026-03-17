@@ -42,6 +42,7 @@ import java.util.Properties;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import com.google.common.collect.Sets;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -873,7 +874,9 @@ public abstract class BaseContextSensitiveTest extends AbstractJUnit4SpringConte
 			DefaultDataSet dataset = new DefaultDataSet();
 			while (resultSet.next()) {
 				String tableName = resultSet.getString(3);
-				dataset.addTable(new DefaultTable(tableName));
+				if (!tableName.toUpperCase().startsWith("JOBRUNR_")) { // Skip JOBRUNR tables as they are managed by JOBRUNR.
+					dataset.addTable(new DefaultTable(tableName));
+				}
 			}
 			
 			// do the actual deleting/truncating
